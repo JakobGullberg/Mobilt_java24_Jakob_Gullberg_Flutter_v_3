@@ -1,16 +1,57 @@
-# flutter_v3
+# Flutter v.3 – Rapport & README
 
-Uppgift 4 mobilutveckling med java
+## Om appen
+Denna app är framtagen för Uppgift 4 (Flutter v.3) och fungerar på både **Android** och **Web**. 
+Den har två sidor (Home och Details) med navigation via **GoRouter**. UI innehåller flera interaktiva widgets (**TextFormField**, **Switch**, **ElevatedButton**).
+Media visas från både lokal resurs (`assets/images/grit.png`) och webben (`Image.network`).
 
-## Getting Started
+## Data & API
+Extra-kriteriet uppfylls via **shared_preferences**; användarens **namn** och **nyhetsbrevsval** sparas och läses vid uppstart. 
+På **Web** sparas detta i Local Storage **per origin** (protokoll + host + port). 
+Under utveckling behöver därför **samma port** användas, t.ex.:
 
-This project is a starting point for a Flutter application.
+```bash
+flutter run -d chrome --web-port 49494
+```
+Appen hämtar skämt via **JokeAPI** (`https://v2.jokeapi.dev`).
 
-A few resources to get you started if this is your first Flutter project:
+## Ikoner
+- **Android**: genererad med **flutter_launcher_icons** (adaptive foreground + background).
+- **Web**: `web/favicon.png` (t.ex. 48×48).  
+  Se konfiguration i `pubspec.yaml` och kör:
+- 
+```bash
+flutter pub get
+flutter pub run flutter_launcher_icons
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Kör så här.
+```bash
+# 1) Hämta paket
+flutter pub get
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+# 2) Web (lås port för stabil lagring)
+flutter run -d chrome --web-port 49494
+
+# 3) Android (emulator eller enhet)
+flutter doctor --android-licenses
+flutter run -d android
+```
+
+## Bygg (Release)
+```bash
+# Android APK (release)
+flutter build apk --release
+# -> build/app/outputs/flutter-apk/app-release.apk
+
+# Web (release)
+flutter build web
+# -> build/web/
+```
+
+## Kända skillnader & lärdomar
+
+## Repo
+```
+Mobilt_java24_Jakob_Gullberg_Flutter_v_3
+```
