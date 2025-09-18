@@ -48,10 +48,13 @@ flutter build apk --release
 flutter build web
 # -> build/web/
 ```
+Ladda ner release-filerna från projektets GitHub Releases: app-release.apk (Android) och flutter_v3_web.zip (Web);
+webben kan köras lokalt genom att packa upp zipen och starta en enkel server 
+(t.ex. python3 -m http.server 8080).
 
-## Kända skillnader & lärdomar
 
 ## Repo
 ```
 Mobilt_java24_Jakob_Gullberg_Flutter_v_3
 ```
+
